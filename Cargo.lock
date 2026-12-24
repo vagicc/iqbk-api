@@ -1301,7 +1301,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "iqbk-frontend"
+name = "iqbk-api"
 version = "0.1.0"
 dependencies = [
  "axum",

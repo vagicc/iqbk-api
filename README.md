@@ -6,6 +6,7 @@
 
 - [后端项目树与二次开发教程](docs/01-后端项目树与二次开发.md)：从 Axum 路由、SeaORM 查询、DTO、错误处理到新增只读 API。
 - [部署上线与运维指南](docs/02-部署上线与运维.md)：环境准备、迁移、systemd、Nginx/HTTPS、上线检查和回滚建议。
+- [以 api.iqbk.up 上线 Nginx 实例](docs/03-以api.iqbk.up上线Nginx.md)：DNS、证书、Nginx 反代、systemd 部署与验证的完整实操步骤。
 
 ## 代码分层
 

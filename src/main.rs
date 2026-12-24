@@ -7,7 +7,7 @@ use axum::{
     Router,
     http::{HeaderMap, HeaderName, HeaderValue, Method, header},
 };
-use iqbk_frontend::{config, db, routes};
+use iqbk_api::{config, db, routes};
 use tokio::net::TcpListener;
 use tower_http::{
     cors::CorsLayer,

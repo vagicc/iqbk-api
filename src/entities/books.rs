@@ -13,6 +13,11 @@ pub struct Model {
     pub author: Option<String>,
     pub publisher: Option<String>,
     pub front_cover: Option<String>,
+    #[sea_orm(
+        column_type = r#"custom("MONEY")"#,
+        select_as = "NUMERIC",
+        save_as = "MONEY"
+    )]
     pub price: Option<Decimal>,
     pub category_id: Option<i32>,
     pub category: Option<String>,

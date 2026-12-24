@@ -3,7 +3,7 @@ members = [".", "migration"]
 resolver = "2"
 
 [package]
-name = "iqbk-frontend"
+name = "iqbk-api"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
