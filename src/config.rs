@@ -5,14 +5,21 @@
 use std::{env, net::SocketAddr};
 
 /// 服务启动所需的配置。
+///
+/// 字段中的字符串和地址均已经完成环境变量读取或基础校验。
 pub struct Settings {
+    /// PostgreSQL 连接字符串。
     pub database_url: String,
+    /// HTTP 服务监听的 IP 地址和端口。
     pub bind_addr: SocketAddr,
+    /// 允许访问 API 的浏览器来源列表。
     pub cors_origins: Vec<String>,
 }
 
 impl Settings {
-    /// 读取并校验必需配置。
+    /// 从进程环境变量读取并校验启动配置。
+    ///
+    /// `DATABASE_URL` 是必需项；监听地址和 CORS 列表未设置时使用默认值。
     pub fn from_env() -> Result<Self, Box<dyn std::error::Error>> {
         let database_url = env::var("DATABASE_URL")
             .map_err(|_| "missing required environment variable DATABASE_URL")?;

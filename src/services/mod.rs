@@ -1,3 +1,11 @@
-//! 服务层：封装业务查询和数据库访问，供 HTTP 控制器复用。
+//! 服务层模块。
+//!
+//! 每张主要数据表对应一个独立服务文件；跨表聚合放在专门的聚合服务中。
 
-pub mod catalog;
+pub mod articles;
+pub mod bootstrap;
+pub mod books;
+pub mod categories;
+pub mod chapters;
+pub mod comments;
+pub mod search;

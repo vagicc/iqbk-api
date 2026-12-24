@@ -2,6 +2,7 @@
 //!
 //! 程序启动后会连接 PostgreSQL，并在环境变量指定的地址监听 HTTP 请求。
 //! 数据库连接串只从 `DATABASE_URL` 环境变量读取，不能写进源码或提交到版本库。
+//! main 凭借 Tokio 宏启动异步运行时，并依次完成日志、配置、数据库和 HTTP 初始化。
 
 use axum::{
     Router,
@@ -16,6 +17,10 @@ use tower_http::{
 };
 
 #[tokio::main]
+/// 应用进程入口。
+///
+/// 函数按顺序加载 `.env`、初始化日志、读取配置、建立数据库连接，
+/// 然后注册中间件和路由并开始监听。任一初始化步骤失败都会返回错误。
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     dotenvy::dotenv().ok();
     tracing_subscriber::fmt()
@@ -76,6 +81,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 
+/// 将请求头中的客户端平台标识转换为受控枚举文本。
+///
+/// 未识别的平台统一记为 `unknown`，避免请求内容直接进入日志标签。
 fn client_platform(headers: &HeaderMap) -> &'static str {
     match headers
         .get("x-client-platform")

@@ -1,6 +1,8 @@
 //! API 数据模型模块。
 //!
 //! 每张业务表对应一个 DTO 文件；跨表聚合响应和请求参数单独放置。
+//!
+//! DTO 是服务端与 HTTP 客户端约定的数据格式，不直接暴露数据库 Entity。
 
 pub mod article;
 pub mod article_category;

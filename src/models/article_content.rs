@@ -3,8 +3,12 @@
 use serde::Serialize;
 
 #[derive(Clone, Debug, Serialize)]
+/// 文章正文及更新时间的数据结构。
 pub struct ArticleContent {
+    /// 对应文章主键。
     pub article_id: i32,
+    /// 完整正文。
     pub content: String,
+    /// Unix 秒更新时间。
     pub last_time: Option<i64>,
 }
