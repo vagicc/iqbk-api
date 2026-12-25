@@ -46,6 +46,8 @@ pub struct Model {
     pub create: Option<i64>,
     /// 最后修改时间。
     pub last_time: Option<NaiveDateTime>,
+    ///冗余评论数量。
+    pub comment_count: i32,
 }
 
 #[derive(Debug, Clone, Copy, EnumIter, DeriveRelation)]

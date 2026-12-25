@@ -15,5 +15,5 @@ pub struct CommentQuery {
     /// 评论目标类型：`book` 或 `article`。
     pub target_type: Option<String>,
     /// 评论目标在对应表中的主键。
-    pub target_id: Option<i32>,
+    pub target_id: Option<i64>,
 }

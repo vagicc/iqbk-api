@@ -45,4 +45,6 @@ pub struct Article {
     pub last_time: i64,
     /// 正文；列表接口为空字符串。
     pub content: String,
+    ///冗余评论数量。
+    pub comment_count: i32,
 }

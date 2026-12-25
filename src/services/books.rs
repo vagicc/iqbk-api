@@ -34,6 +34,7 @@ pub async fn find(db: &DatabaseConnection, id: Option<i32>) -> Result<Vec<Book>,
             seo_description: row.seo_description,
             create_id: row.create_id,
             create_time: row.create_time.map(|time| time.and_utc().timestamp()).unwrap_or(0),
+            comment_count: row.comment_count,
         })
         .collect())
 }

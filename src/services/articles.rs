@@ -73,6 +73,7 @@ pub async fn find(
                 create: row.create.unwrap_or(0),
                 last_time: row.last_time.map(|time| time.and_utc().timestamp()).unwrap_or(0),
                 content: if with_content { content } else { String::new() },
+                comment_count: row.comment_count,
             }
         })
         .collect())

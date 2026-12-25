@@ -58,7 +58,12 @@ cp env.example .env
 首次启动前执行评论表迁移：
 
 ```bash
+# 查看迁移状态
+cargo run -p iqbk-frontend-migration -- status
+# 执行待处理迁移
 cargo run -p iqbk-frontend-migration -- up
+# 只在确认需要回滚时执行
+cargo run -p iqbk-frontend-migration -- down -n 1
 ```
 
 迁移会创建 `comment` 表和索引，不会更改书籍、文章等既有数据表。如果在共享或生产数据库运行，请先备份并确认连接目标。
@@ -79,7 +84,7 @@ curl http://127.0.0.1:3000/api/health
 
 ## 配置项
 
-| 环境变量 | 必需 | 默认值 | 用途 |
+| 环境变量 | 必需 | 默认值 | 用途 | 
 |---|---:|---|---|
 | `DATABASE_URL` | 是 | 无 | PostgreSQL SeaORM 连接串 |
 | `API_BIND_ADDR` | 否 | `127.0.0.1:3000` | HTTP 监听地址 |
@@ -91,7 +96,7 @@ Android Emulator 联调推荐在开发机执行 `adb reverse tcp:3000 tcp:3000`�
 如果要从局域网真机直接访问开发服务，把 `API_BIND_ADDR` 设成 `0.0.0.0:3000`，并配置防火墙及 Android 明文流量策略；生产环境应使用 HTTPS。CORS 仅适用于浏览器 Web 请求，**不要将 CORS 配置成任意来源**。
 
 ### 请求来源标记与排查日志
-
+ 
 前端给每个 API 请求添加 `X-Client-Platform`：浏览器为 `web`、Android/iOS 原生程序为 `mobile`、桌面程序为 `desktop`。此字段只是诊断信息，客户端可以伪造，不能用于认证、授权或业务安全判断。
 
 后端为每个请求生成 `X-Request-Id`，写入响应头并记录结构化 tracing 日志。每条 HTTP 日志会包含 request ID、平台、HTTP 方法、URL 路径、状态码和耗时；不会记录数据库连接串，也不会把 URL 查询参数或请求/响应正文写进访问日志。浏览器可以在 Network 面板查看响应头中的 `x-request-id`；前端的 API 错误提示也会显示请求编号。把这个编号提供给开发者即可在服务日志定位同一次请求。未发送或无法识别的平台标记会记为 `unknown`。

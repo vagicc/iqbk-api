@@ -37,4 +37,6 @@ pub struct Book {
     pub create_id: Option<i32>,
     /// Unix 秒时间戳。
     pub create_time: i64,
+    ///冗余评论数量。
+    pub comment_count: i32,
 }

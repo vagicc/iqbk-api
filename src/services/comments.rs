@@ -38,6 +38,7 @@ pub async fn find(db: &DatabaseConnection, query: &CommentQuery) -> Result<Vec<C
     }
 
     select
+        .filter(comment::Column::Status.eq(1_i16))
         .all(db)
         .await?
         .into_iter()
@@ -52,9 +53,23 @@ pub async fn find(db: &DatabaseConnection, query: &CommentQuery) -> Result<Vec<C
             Ok(Comment {
                 id: row.id,
                 target,
+                root_id: row.root_id,
+                parent_id: row.parent_id,
+                reply_user_id: row.reply_user_id,
+                reply_username: row.reply_username,
+                user_id: row.user_id,
                 author: if row.username.is_empty() { "匿名".to_string() } else { row.username },
                 content: row.content,
-                create_time: row.create_time.and_utc().timestamp(),
+                rating: row.rating,
+                like_count: row.like_count,
+                reply_count: row.reply_count,
+                status: row.status,
+                is_top: row.is_top,
+                client_ip: row.client_ip,
+                ip_location: row.ip_location,
+                user_agent: row.user_agent,
+                create_time: row.create_time.timestamp(),
+                update_time: row.update_time.map(|time| time.timestamp()),
             })
         })
         .collect()
