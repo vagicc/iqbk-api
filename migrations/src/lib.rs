@@ -20,3 +20,4 @@ impl MigratorTrait for Migrator {
         ]
     }
 }
+

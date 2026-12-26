@@ -109,6 +109,7 @@ impl MigrationTrait for Migration {
                 r#"
                 DROP TABLE IF EXISTS user_oauth CASCADE;
                 DROP TABLE IF EXISTS users CASCADE;
+                DROP FUNCTION IF EXISTS fn_users_touch();
                 "#,
             )
             .await?;

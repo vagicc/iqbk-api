@@ -1,5 +1,5 @@
 [workspace]
-members = [".", "migration"]
+members = [".", "migrations"]
 resolver = "2"
 
 [package]
@@ -15,7 +15,7 @@ argon2 = "0.5"
 chrono = { version = "0.4", features = ["serde"] }
 dotenvy = "0.15"
 jsonwebtoken = "9"
-sea-orm = { version = "=2.0.4", default-features = false, features = [
+sea-orm = { version = "=2.0.4",features = [
     "sqlx-postgres",
     "runtime-tokio-rustls",
     "macros",
@@ -43,4 +43,4 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 tower = { version = "0.5", features = ["util"] }
 
 [package.metadata]
-sea-orm-migration = "migration"
+sea-orm-migration = "migrations"

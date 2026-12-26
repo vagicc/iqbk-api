@@ -5,5 +5,5 @@ use sea_orm_migration::prelude::*;
 #[tokio::main]
 async fn main() {
     dotenvy::dotenv().ok();
-    cli::run_cli(iqbk_frontend_migration::Migrator).await;
+    cli::run_cli(migrations::Migrator).await;
 }

@@ -1,19 +1,25 @@
 [package]
-name = "iqbk-frontend-migration"
+name = "migration"
 version = "0.1.0"
 edition = "2024"
 publish = false
 
 [lib]
-name = "iqbk_frontend_migration"
+name = "migrations"
 path = "src/lib.rs"
 
 [[bin]]
-name = "migration"
+name = "migrations"
 path = "src/main.rs"
 
 [dependencies]
 async-trait = "0.1"
 dotenvy = "0.15"
-sea-orm-migration = { version = "=2.0.4", default-features = false, features = ["runtime-tokio-rustls", "sqlx-postgres", "cli"] }
+sea-orm-migration = { version = "=2.0.4",features = [
+    "runtime-tokio-rustls",
+    "sqlx-postgres",
+    "cli",
+] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+
