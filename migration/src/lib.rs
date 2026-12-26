@@ -6,6 +6,7 @@ pub use sea_orm_migration::prelude::*;
 
 mod m20261207_000001_create_comments;
 mod m20261216_220000_widen_book_metadata;
+mod m20261225_000001_create_users;
 
 pub struct Migrator;
 
@@ -15,6 +16,7 @@ impl MigratorTrait for Migrator {
         vec![
             Box::new(m20261207_000001_create_comments::Migration),
             Box::new(m20261216_220000_widen_book_metadata::Migration),
+            Box::new(m20261225_000001_create_users::Migration),
         ]
     }
 }

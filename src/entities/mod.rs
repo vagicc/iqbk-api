@@ -11,3 +11,4 @@ pub mod book_chapters;
 pub mod book_chapters_content;
 pub mod books;
 pub mod comment;
+pub mod users;

@@ -5,6 +5,7 @@
 //! DTO 是服务端与 HTTP 客户端约定的数据格式，不直接暴露数据库 Entity。
 
 pub mod article;
+pub mod auth;
 pub mod article_category;
 pub mod article_content;
 pub mod book_category;
@@ -16,6 +17,7 @@ pub mod query;
 pub mod response;
 
 pub use article::Article;
+pub use auth::{AuthResponse, AuthUser, LoginRequest, RegisterRequest};
 pub use article_category::ArticleCategory;
 pub use article_content::ArticleContent;
 pub use book_category::BookCategory;

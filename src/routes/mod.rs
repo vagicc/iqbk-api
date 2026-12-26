@@ -32,12 +32,7 @@ pub fn router() -> Router<DatabaseConnection> {
         )
         .route("/api/comments", get(crate::controllers::comments::list))
         .route("/api/search", get(crate::controllers::search::search))
-        .route(
-            "/api/auth/login",
-            axum::routing::post(crate::controllers::auth::not_implemented),
-        )
-        .route(
-            "/api/auth/register",
-            axum::routing::post(crate::controllers::auth::not_implemented),
-        )
+        .route("/api/auth/login", axum::routing::post(crate::controllers::auth::login))
+        .route("/api/auth/register", axum::routing::post(crate::controllers::auth::register))
+        .route("/api/auth/me", get(crate::controllers::auth::me))
 }
