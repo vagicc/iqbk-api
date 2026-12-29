@@ -11,7 +11,7 @@
    api.iqbk.up ──► Nginx (443, TLS 终止)
                         │  HTTP 3000 (仅 127.0.0.1)
                         ▼
-                 iqbk-frontend (Axum, systemd 托管)
+                 iqbk-api (Axum, systemd 托管)
                         │
                         ▼
                  PostgreSQL
@@ -72,23 +72,23 @@ cd /opt/iqbk-api
 # 上传源码后（或 git clone）
 git clone <你的仓库地址> iqbk-api-src
 cd iqbk-api-src
-cargo build --release -p iqbk-frontend -p iqbk-frontend-migration
+cargo build --release -p iqbk-api -p migration
 
 sudo install -o iqbk -g iqbk -m 0755 \
-  target/release/iqbk-frontend target/release/migration /opt/iqbk-api/
+  target/release/iqbk-api target/release/migrations /opt/iqbk-api/
 ```
 
 ### 方式 B：本地/CI 编译后上传
 
 ```bash
 # 本地或构建机
-cargo build --release -p iqbk-frontend -p iqbk-frontend-migration
+cargo build --release -p iqbk-api -p migration
 
 # 上传到服务器
-scp target/release/iqbk-frontend target/release/migration \
+scp target/release/iqbk-api target/release/migrations \
     <user>@<SERVER_IP>:/tmp/
 ssh <user>@<SERVER_IP>
-sudo install -o iqbk -g iqbk -m 0755 /tmp/iqbk-frontend /tmp/migration /opt/iqbk-api/
+sudo install -o iqbk -g iqbk -m 0755 /tmp/iqbk-api /tmp/migrations /opt/iqbk-api/
 ```
 
 ## 4. 配置环境变量
@@ -103,9 +103,12 @@ sudoedit /etc/iqbk-api/iqbk-api.env
 
 ```dotenv
 DATABASE_URL=postgres://iqbk_app:URL_ENCODED_PASSWORD@127.0.0.1:5432/iqbk
+JWT_SECRET=至少32字节的随机字符串_请用openssl_rand_hex_32生成
 API_BIND_ADDR=127.0.0.1:3000
 API_CORS_ORIGINS=https://iqbk.up
-RUST_LOG=iqbk_frontend=info,tower_http=info
+# 本机 Nginx 反代时设为 true，才能拿到真实客户端 IP
+API_TRUST_PROXY=true
+RUST_LOG=iqbk_api=info,tower_http=info
 ```
 
 注意：
@@ -123,7 +126,7 @@ sudo systemd-run --wait --pipe --collect \
   --property=User=iqbk \
   --property=WorkingDirectory=/opt/iqbk-api \
   --property=EnvironmentFile=/etc/iqbk-api/iqbk-api.env \
-  /opt/iqbk-api/migration up
+  /opt/iqbk-api/migrations up
 ```
 
 迁移前务必备份数据库。`migration down` 会删除评论表数据，不要当普通回滚手段。
@@ -145,7 +148,7 @@ User=iqbk
 Group=iqbk
 WorkingDirectory=/opt/iqbk-api
 EnvironmentFile=/etc/iqbk-api/iqbk-api.env
-ExecStart=/opt/iqbk-api/iqbk-frontend
+ExecStart=/opt/iqbk-api/iqbk-api
 Restart=on-failure
 RestartSec=3
 NoNewPrivileges=true
@@ -282,7 +285,7 @@ curl -i http://127.0.0.1:3000/api/health
 服务端日志确认请求被记录：
 
 ```bash
-sudo journalctl -u iqbk-api -n 100 --no-pager | grep iqbk_frontend
+sudo journalctl -u iqbk-api -n 100 --no-pager | grep iqbk_api
 ```
 
 ## 10. 部署 Web 前端（可选）
@@ -300,21 +303,21 @@ IQBK_API_BASE_URL=https://api.iqbk.up dx bundle --release --platform web
 
 ```bash
 # 1. 本地/CI 构建 release
-cargo build --release -p iqbk-frontend -p iqbk-frontend-migration
+cargo build --release -p iqbk-api -p migration
 
 # 2. 上传新二进制
-scp target/release/iqbk-frontend target/release/migration <user>@<SERVER_IP>:/tmp/
+scp target/release/iqbk-api target/release/migrations <user>@<SERVER_IP>:/tmp/
 
 # 3. 替换并重启
 ssh <user>@<SERVER_IP>
-sudo install -o iqbk -g iqbk -m 0755 /tmp/iqbk-frontend /tmp/migration /opt/iqbk-api/
+sudo install -o iqbk -g iqbk -m 0755 /tmp/iqbk-api /tmp/migrations /opt/iqbk-api/
 sudo systemctl restart iqbk-api
 curl -i http://127.0.0.1:3000/api/health
 
 # 4. 如有迁移变更，再执行 migration up（先备份）
 ```
 
-回滚：保留上一版二进制（如 `/opt/iqbk-api/iqbk-frontend.prev`），异常时 `sudo install` 换回并 `systemctl restart`；数据库 schema 变更需另行审核，不能直接 `migration down`。
+回滚：保留上一版二进制（如 `/opt/iqbk-api/iqbk-api.prev`），异常时 `sudo install` 换回并 `systemctl restart`；数据库 schema 变更需另行审核，不能直接 `migration down`。
 
 ## 12. 常见问题
 

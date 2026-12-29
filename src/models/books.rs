@@ -1,4 +1,11 @@
 //! `books` 表对应的 API DTO。
+//!
+//! # 给 Rust 新手
+//!
+//! * `#[derive(Serialize)]`：让 serde 自动生成“结构体 → JSON”的代码；
+//! * `Option<T>`：表示数据库列可能为 `NULL`，JSON 中会变成 `null`；
+//! * `f64`：价格在数据库是精确小数（Decimal），JSON 没有 Decimal 类型，
+//!   因此转换成浮点数；展示金额时要注意浮点精度问题。
 
 use serde::Serialize;
 
@@ -37,6 +44,6 @@ pub struct Book {
     pub create_id: Option<i32>,
     /// Unix 秒时间戳。
     pub create_time: i64,
-    ///冗余评论数量。
+    /// 冗余评论数量。
     pub comment_count: i32,
 }

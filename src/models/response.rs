@@ -1,4 +1,7 @@
 //! 不对应单张表的聚合与搜索响应 DTO。
+//!
+//! 这些结构体用于把多张表的结果组合成一个响应，
+//! 例如首页聚合数据 [`Bootstrap`] 和跨表搜索 [`SearchOutcome`]。
 
 use serde::Serialize;
 
@@ -34,16 +37,34 @@ pub struct SearchOutcome {
     pub article_count: usize,
 }
 
-/// 前端启动时一次性取得的聚合数据。
+/// 书籍分页响应。
+#[derive(Clone, Debug, Serialize)]
+pub struct BookPage {
+    /// 当前页书籍。
+    pub items: Vec<Book>,
+    /// 当前筛选条件下的总书籍数。
+    pub total: u64,
+    /// 当前页码（从 1 开始）。
+    pub page: u64,
+    /// 每页条数。
+    pub page_size: u64,
+}
+
+/// 前端启动时取得的聚合数据；书籍只包含请求页，`book_count` 为全部书籍总数。
+///
+/// `usize` 在 64 位平台上和 `u64` 等宽，但在 32 位平台上是 32 位；
+/// 接口里明确使用 `u64`，可以减少跨平台差异。
 #[derive(Serialize)]
 pub struct Bootstrap {
     /// 图书列表。
     pub books: Vec<Book>,
+    /// 当前筛选条件下的图书总数。
+    pub book_count: u64,
     /// 章节目录。
     pub chapters: Vec<BookChapter>,
     /// 文章列表。
     pub articles: Vec<Article>,
-    /// 评论列表。
+    /// 最近评论。
     pub comments: Vec<Comment>,
     /// 图书分类。
     pub book_categories: Vec<String>,

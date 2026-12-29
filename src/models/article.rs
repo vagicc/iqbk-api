@@ -1,4 +1,7 @@
 //! `article` 表对应的 API DTO。
+//!
+//! 文章正文很长，放在独立的 `article_content` 表。
+//! 列表接口不返回正文，详情接口才填充 `content`，从而减少流量。
 
 use serde::Serialize;
 
@@ -45,6 +48,6 @@ pub struct Article {
     pub last_time: i64,
     /// 正文；列表接口为空字符串。
     pub content: String,
-    ///冗余评论数量。
+    /// 冗余评论数量。
     pub comment_count: i32,
 }

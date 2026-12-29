@@ -1,6 +1,13 @@
 //! 图书章节表 HTTP 控制器。
+//!
+//! 两个入口的区别只在“要不要正文”：
+//! * 目录页：只返回章节标题、上一章/下一章等元数据；
+//! * 阅读页：额外返回章节正文。
 
-use axum::{Json, extract::{Path, State}};
+use axum::{
+    Json,
+    extract::{Path, State},
+};
 use sea_orm::DatabaseConnection;
 
 use crate::{error::ApiError, models::BookChapter, services::chapters};
